@@ -57,3 +57,11 @@ manage.py migrate
 ```bash
 python manage.py runserver
 ```
+
+## Запуск в Docker
+
+Сборка образа:
+`docker build -t stocks_api .`
+
+Запуск контейнера:
+`docker run -d -p 8000:8000 --name stocks_backend stocks_api`
