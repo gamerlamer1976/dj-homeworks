@@ -1,14 +1,14 @@
 # примеры API-запросов
 
-@baseUrl = http://194.58.92.160:8000/api/v1
+@baseUrl = http://194.226.113.87/api/v1
 
 # создание продукта
 POST {{baseUrl}}/products/
 Content-Type: application/json
 
 {
-  "title": "Огурец",
-  "description": "Обычные огурцы" 
+  "title": "Яблоко",
+  "description": "Обычные яблоки" 
 }
 
 ###
