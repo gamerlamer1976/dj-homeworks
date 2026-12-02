@@ -1,0 +1,45 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:13-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: stocks_products
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  backend:
+    build: .
+    restart: unless-stopped
+    # Запускаем миграции, собираем статику и стартуем Gunicorn
+    command: sh -c "python manage.py migrate && python manage.py collectstatic --no-input && gunicorn stocks_products.wsgi:application --bind 0.0.0.0:8000"
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: stocks_products
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    depends_on:
+      - postgres
+    volumes:
+      - static_data:/app/static
+
+  nginx:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    volumes:
+      # Подменяем стандартный конфиг Nginx на наш
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf
+      # Монтируем тот же volume со статикой, что и у backend
+      - static_data:/var/www/static
+
+volumes:
+  pg_data:
+  static_data:

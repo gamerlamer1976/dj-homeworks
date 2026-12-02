@@ -1,3 +1,5 @@
 Django>=3.2,<4.0
 djangorestframework>=3.12,<3.15
 django-filter>=2.4,<23.1
+gunicorn
+psycopg2-binary
